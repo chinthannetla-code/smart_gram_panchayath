@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Smart Gram Panchayat – Village Connect: a student prototype for digital village services, citizen participation and smart waste monitoring.">
+<title>Smart Gram Panchayat | Village Connect</title>
+<style>
+:root{--green:#176b45;--dark:#104b32;--mint:#eaf5ee;--pale:#f5faf6;--ink:#18332a;--muted:#61736a;--line:#dce9df;--white:#fff;--shadow:0 14px 40px rgba(20,75,48,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+a{color:var(--green);text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navin{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:-.4px;color:var(--dark)}.brand span{color:var(--green)}.links{display:flex;gap:22px;font-size:14px;font-weight:650}.links a{color:#3e594b}.links a:hover{color:var(--green)}
+.hero{padding:82px 0 68px;background:linear-gradient(135deg,#eaf5ee 0%,#f7fbf8 58%,#dcefe2 100%);overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:30px;background:#d9eddf;color:var(--dark);font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.06;letter-spacing:-2.6px;max-width:760px;margin:22px 0 18px;color:#123e2c}
+.lead{font-size:18px;color:#4e6859;max-width:720px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;padding:12px 18px;border-radius:10px;font-weight:750;font-size:14px}.primary{background:var(--green);color:white}.secondary{border:1px solid #b8d2c0;color:var(--dark);background:white}
+.hero-note{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px}.metric{background:rgba(255,255,255,.72);border:1px solid #d8e9dd;padding:14px 16px;border-radius:13px}.metric b{display:block;color:var(--dark);font-size:15px}.metric small{color:var(--muted)}
+section{padding:68px 0}.section-head{max-width:720px;margin-bottom:30px}.kicker{font-size:12px;color:var(--green);font-weight:850;letter-spacing:1.2px;text-transform:uppercase}.section-head h2{font-size:clamp(27px,4vw,38px);line-height:1.15;letter-spacing:-1px;margin:8px 0 10px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(20,75,48,.035)}.card .ico{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--mint);font-size:21px;margin-bottom:14px}.card h3{font-size:17px;margin:0 0 7px}.card p{font-size:14px;color:var(--muted);margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:26px}.panel h3{margin:0 0 12px}.panel p{color:var(--muted);margin:0}.list{padding-left:20px;margin:12px 0 0}.list li{margin:7px 0;color:#496052}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.step{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:white;font-weight:800;margin-bottom:12px}.step b{display:block;margin-bottom:5px}.step span{font-size:13px;color:var(--muted)}
+.tech{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.pill{padding:8px 12px;background:#edf6ef;border:1px solid #d9e9de;border-radius:30px;font-size:13px;font-weight:700;color:#285b40}
+.callout{background:linear-gradient(135deg,#155b3b,#1b7650);border-radius:20px;padding:30px;color:white}.callout h2{margin:0 0 8px;font-size:28px}.callout p{margin:0;color:#e0f1e6;max-width:800px}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.person{padding:16px;border:1px solid var(--line);border-radius:13px;background:white}.person b{display:block}.person small{color:var(--muted)}
+footer{background:#103d2a;color:#d7e9dd;padding:30px 0;font-size:13px}footer a{color:white}
+.note{font-size:12px;color:var(--muted);margin-top:15px}
+@media(max-width:760px){.links{display:none}.hero{padding:58px 0}.hero-note{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.section{padding:52px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap navin"><a class="brand" href="#top">Village <span>Connect</span></a><div class="links"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#working">How it works</a><a href="#technology">Technology</a><a href="#team">Team</a></div></div></nav>
+<header class="hero" id="top"><div class="wrap">
+<div class="eyebrow">Student engineering project · ECE</div>
+<h1>Smart Gram Panchayat</h1>
+<p class="lead"><strong>Village Connect</strong> is a digital platform concept designed to make communication between citizens and the Gram Panchayat simpler, more transparent and more accessible.</p>
+<div class="actions"><a class="btn primary" href="#overview">Explore the project ↓</a><a class="btn secondary" href="#features">View key features</a></div>
+<div class="hero-note">
+<div class="metric"><b>Citizen participation</b><small>Online complaints and public updates</small></div>
+<div class="metric"><b>Digital information</b><small>Schedules, events and announcements</small></div>
+<div class="metric"><b>IoT prototype</b><small>Smart dustbin fill-level monitoring</small></div>
+</div></div></header>
+<main>
+<section id="overview"><div class="wrap"><div class="section-head"><div class="kicker">01 · Project overview</div><h2>Bringing village services closer to citizens</h2><p>Many local services depend on timely communication. This project presents a single digital place where residents can view public information and submit issues, while administrators can manage updates and monitor selected services.</p></div>
+<div class="two"><div class="panel"><h3>Problem statement</h3><p>Citizens may not always receive timely information about local schedules, events or public-service updates. Reporting issues and following their progress can also be difficult when communication is spread across different channels.</p></div><div class="panel"><h3>Our proposed solution</h3><p>A web-based citizen and admin platform that brings common village information and complaint reporting together, with an ESP32-based sensor prototype for monitoring dustbin fill level.</p></div></div></div></section>
+<section id="features" style="background:#eef6f0"><div class="wrap"><div class="section-head"><div class="kicker">02 · Main features</div><h2>One platform, multiple useful services</h2><p>The prototype is organized around citizen access and administrative management.</p></div>
+<div class="grid">
+<div class="card"><div class="ico">📝</div><h3>Online complaints</h3><p>Citizens can report garbage, road, water and other local issues. Administrators can review complaints and update their status.</p></div>
+<div class="card"><div class="ico">🚛</div><h3>Garbage schedules</h3><p>Provides a place to publish garbage collection schedule information for residents.</p></div>
+<div class="card"><div class="ico">📢</div><h3>Alerts and announcements</h3><p>Administrators can share important public notices and service-related updates.</p></div>
+<div class="card"><div class="ico">🎉</div><h3>Events and public wall</h3><p>Displays community events and public posts in one accessible place.</p></div>
+<div class="card"><div class="ico">🛠️</div><h3>Admin dashboard</h3><p>Provides administrative views for complaints, schedules, events, alerts and monitoring information.</p></div>
+<div class="card"><div class="ico">🗑️</div><h3>Smart dustbin monitoring</h3><p>An ESP32 and ultrasonic sensor prototype estimates the fill level and sends readings to the online system.</p></div>
+</div></div></section>
+<section id="working"><div class="wrap"><div class="section-head"><div class="kicker">03 · Working procedure</div><h2>How the system works</h2><p>A simple flow connects residents, administrators and the sensor prototype.</p></div>
+<div class="steps">
+<div class="step"><b>Citizen access</b><span>Residents open the citizen page and view schedules, announcements and events.</span></div>
+<div class="step"><b>Submit a report</b><span>A citizen submits a complaint with the relevant issue details.</span></div>
+<div class="step"><b>Admin action</b><span>The administrator reviews reports and updates complaint progress.</span></div>
+<div class="step"><b>Sensor update</b><span>The ESP32 reads the ultrasonic sensor and sends dustbin fill-level data to the database.</span></div>
+</div>
+<div class="panel" style="margin-top:18px"><h3>Smart dustbin prototype – technical flow</h3><p>The HC-SR04 ultrasonic sensor measures the distance to the waste surface. The ESP32 uses the configured bin height to estimate a fill percentage and sends the reading to Firebase Realtime Database. The admin dashboard can use the reading to identify bins that need attention. The demonstration configuration uses a 30 cm bin height and a high-fill alert threshold of 85%.</p><p class="note">Sensor readings are prototype estimates and depend on sensor placement, bin shape and calibration.</p></div>
+</div></section>
+<section id="technology" style="background:#eef6f0"><div class="wrap"><div class="section-head"><div class="kicker">04 · Technology stack</div><h2>Tools and technologies</h2><p>Technologies used in the web application and the IoT demonstration.</p></div>
+<div class="two"><div class="panel"><h3>Web application</h3><ul class="list"><li>HTML, CSS and JavaScript</li><li>Firebase Authentication for user sign-in</li><li>Cloud Firestore for application records</li><li>Firebase Hosting for deployment</li></ul></div><div class="panel"><h3>IoT prototype</h3><ul class="list"><li>ESP32 development board</li><li>HC-SR04 ultrasonic distance sensor</li><li>Arduino IDE for ESP32 programming</li><li>Firebase Realtime Database for sensor readings</li></ul></div></div>
+<div class="tech"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">Firebase</span><span class="pill">ESP32</span><span class="pill">HC-SR04</span><span class="pill">Arduino IDE</span></div></div></section>
+<section><div class="wrap"><div class="callout"><h2>Designed for practical community needs</h2><p>The project demonstrates how a simple web platform and a low-cost IoT prototype can support better access to information, citizen participation and more informed local-service monitoring.</p></div></div></section>
+<section id="team"><div class="wrap"><div class="section-head"><div class="kicker">05 · Project team</div><h2>Meet the team</h2><p>Student project team.</p></div>
+<div class="team">
+<div class="person"><b>Chinthan N</b><small>4JK25EC019</small></div>
+<div class="person"><b>Chirag Vijaya Salian</b><small>4JK25EC020</small></div>
+<div class="person"><b>Divith</b><small>4JK25EC030</small></div>
+<div class="person"><b>Manasvidevasya</b><small>4JK25EC054</small></div>
+</div>
+<p class="note">This is an academic prototype developed for demonstration and learning. Features and sensor readings should be validated in the intended deployment environment before real-world use.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Smart Gram Panchayat · Village Connect <span style="float:right">Student engineering project</span></div></footer>
+</body></html>
